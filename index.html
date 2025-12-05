@@ -1,0 +1,461 @@
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://nattie.app.n8n.cloud/webhook/c77904d9-5adc-4a99-875a-c4c7e324b203/chat'
+	});
+</script>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LinguaLab · Universidad Global Europea</title>
+  <meta name="description" content="LinguaLab — Plataforma para estudiantes internacionales: actividades guiadas, tutorías y retos semanales. / Platform for international students: guided activities, tutoring and weekly challenges." />
+  <style>
+    :root{
+      --bg: #ffffff;             /* fondo principal */
+      --panel: #0b1020;          /* grafito oscuro para secciones contrastantes */
+      --ink: #0b1020;            /* texto oscuro */
+      --muted: #6b7280;          /* gris para soportes */
+      --accent: #e53935;         /* rojo principal solicitado */
+      --accent-2: #00bcd4;       /* cian como acento moderno */
+      --card: #fbfbfb;           /* tarjetas claras */
+      --glass: rgba(11,16,32,0.06);
+      --radius: 14px;
+    }
+
+    /* Reset simple */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--ink);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    /* Header */
+    header{
+      position:sticky;
+      top:0;
+      z-index:60;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));
+      border-bottom:1px solid rgba(11,16,32,0.06);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:0.8rem 1rem;
+    }
+    .brand{
+      display:flex;
+      gap:0.75rem;
+      align-items:center;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      box-shadow: 0 6px 18px rgba(224, 33, 33, 0.12);
+      flex-shrink:0;
+    }
+    .brand h1{font-size:1rem;margin:0}
+    .brand p{margin:0;font-size:0.75rem;color:var(--muted)}
+
+    nav{display:flex;align-items:center;gap:0.5rem}
+    .nav-links{display:flex;gap:.6rem;align-items:center}
+    .nav-links a{
+      text-decoration:none;color:var(--ink);
+      padding:0.45rem 0.6rem;border-radius:10px;font-size:0.92rem;
+    }
+    .nav-links a:hover{background:var(--glass)}
+
+    .cta{
+      display:flex;gap:0.5rem;align-items:center;margin-left:0.6rem;
+    }
+    .btn{
+      border:0;padding:0.5rem 0.9rem;border-radius:10px;font-weight:600;cursor:pointer;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),#ff6b6b);color:white;box-shadow:0 8px 20px rgba(229,57,53,0.12);
+    }
+    .btn-ghost{
+      background:transparent;color:var(--accent);border:1px solid rgba(229,57,53,0.12);
+    }
+
+    /* Mobile menu toggle */
+    .hamburger{display:none;border:0;background:transparent;font-size:1.2rem;padding:0.4rem;border-radius:8px}
+    .lang-toggle{display:flex;gap:6px;align-items:center}
+    .lang-toggle button{background:transparent;border:1px solid rgba(11,16,32,0.06);padding:6px 8px;border-radius:8px;cursor:pointer}
+
+    /* Main layout */
+    main{max-width:1100px;margin:2rem auto;padding:0 1rem}
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:1.2rem;align-items:center;margin-bottom:2rem;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;
+      background:linear-gradient(90deg, rgba(0,188,212,0.12), rgba(229,57,53,0.06));
+      color:var(--accent-2);font-weight:600;font-size:0.86rem;margin-bottom:12px;
+    }
+    .hero h2{font-size:2rem;margin:0 0 0.5rem 0;line-height:1.05}
+    .hero p.lead{margin:0 0 1rem 0;color:var(--muted);font-size:1.02rem}
+
+    .hero .actions{display:flex;gap:0.7rem;flex-wrap:wrap}
+    .hero .card{
+      background:linear-gradient(180deg, #fff,#fbfbfb);
+      border-radius:var(--radius);padding:1rem;box-shadow:0 10px 30px rgba(11,16,32,0.04);
+      border:1px solid rgba(11,16,32,0.03);
+    }
+
+    /* Activities / services */
+    .section{margin:2.2rem 0}
+    .grid{
+      display:grid;gap:1rem;
+    }
+    .cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .service{
+      background:var(--card);padding:1.1rem;border-radius:12px;border:1px solid rgba(11,16,32,0.04);
+      display:flex;flex-direction:column;gap:0.6rem;
+    }
+    .chip{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(0,0,0,0.04);font-size:0.8rem;color:var(--muted)}
+
+    /* Method steps */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .step{background:linear-gradient(180deg,#fff,#fff);padding:14px;border-radius:12px;border:1px solid rgba(11,16,32,0.04);text-align:center}
+    .step .num{width:44px;height:44px;border-radius:10px;background:var(--accent);color:white;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px}
+
+    /* Clients placeholders */
+    .logos{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .logo-box{width:120px;height:56px;border-radius:10px;background:linear-gradient(180deg,#fff,#f6f6f6);display:flex;align-items:center;justify-content:center;border:1px dashed rgba(11,16,32,0.06);color:var(--muted);font-weight:600}
+
+    /* FAQ */
+    details{background:var(--card);padding:12px;border-radius:10px;border:1px solid rgba(11,16,32,0.04);margin-bottom:8px}
+    summary{cursor:pointer;font-weight:600}
+
+    /* Contact / Form */
+    #contact .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:1rem;align-items:start}
+    .contact-card{padding:1rem;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfbfb);border:1px solid rgba(11,16,32,0.04)}
+    .contact-card p{margin:0 0 1rem 0;color:var(--muted)}
+    /* responsive iframe wrapper */
+    .form-embed{background:var(--card);padding:8px;border-radius:12px;border:1px solid rgba(11,16,32,0.04);overflow:hidden}
+    .form-embed iframe{width:100% !important;height:80vh !important;border:0;}
+
+    footer{max-width:1100px;margin:2rem auto 4rem;padding:0 1rem;color:var(--muted);font-size:0.92rem}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:1rem}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      #contact .contact-grid{grid-template-columns:1fr}
+      .hero h2{font-size:1.6rem}
+      .hamburger{display:inline-flex}
+      .nav-links{display:none}
+    }
+    @media (max-width:520px){
+      .steps{grid-template-columns:1fr}
+      .logo-box{width:48%;height:48px}
+      .form-embed iframe{height:70vh !important}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .sr-only{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" aria-hidden="false">
+      <div class="logo">LL</div>
+      <div>
+        <h1 id="brand-title">LinguaLab</h1>
+        <p id="brand-sub">Universidad Global Europea · Plataforma para estudiantes internacionales</p>
+      </div>
+    </div>
+
+    <nav>
+      <button class="hamburger" id="mobileToggle" aria-label="Abrir menú">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about" data-i18n="nav_about">Sobre</a>
+        <a href="#activities" data-i18n="nav_activities">Actividades</a>
+        <a href="#method" data-i18n="nav_method">Cómo funciona</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" data-i18n="nav_contact">Contacto</a>
+      </div>
+
+      <div class="cta">
+        <div class="lang-toggle" role="tablist" aria-label="Idioma">
+          <button id="btn-es" class="btn btn-ghost" title="Español">ES</button>
+          <button id="btn-en" class="btn btn-ghost" title="English">EN</button>
+        </div>
+        <button class="btn btn-primary" id="cta-register" onclick="scrollToId('contact')">
+          <span data-i18n="cta_register">Registrarse</span> · <span data-i18n="cta_register_en">Register</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="badge" id="badge-text">Plataforma · Online · Multilingüe</div>
+        <h2 id="hero-title">
+          <span data-es>LinguaLab ayuda a estudiantes internacionales a aprender idiomas con actividades, tutorías y retos semanales.</span>
+          <span data-en style="display:none">LinguaLab helps international students learn languages with guided activities, tutoring and weekly challenges.</span>
+        </h2>
+        <p class="lead">
+          <span data-es>Programa flexible pensado para integración rápida, práctica comunicativa y progreso real — en línea y presencial.</span>
+          <span data-en style="display:none">Flexible program designed for quick integration, communicative practice and real progress — online and on-site.</span>
+        </p>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="scrollToId('contact')">
+            <span data-es>Registrarse</span><span data-en style="display:none">Register</span>
+          </button>
+          <button class="btn btn-ghost" onclick="scrollToId('activities')">
+            <span data-es>Ver actividades</span><span data-en style="display:none">See activities</span>
+          </button>
+        </div>
+
+        <div style="margin-top:14px" class="muted">
+          <strong data-es>Dirigido a:</strong><span data-es> estudiantes internacionales de intercambio y posgrado</span>
+          <strong data-en style="display:none">Target audience:</strong><span data-en style="display:none"> international exchange and graduate students</span>
+        </div>
+      </div>
+
+      <aside class="card" aria-hidden="false">
+        <h3 style="margin-top:0;margin-bottom:8px">
+          <span data-es>¿Qué encontrarás?</span><span data-en style="display:none">What you'll find</span>
+        </h3>
+        <ul style="margin:0;padding-left:1.1rem;line-height:1.6;color:var(--muted)">
+          <li><span data-es>Actividades guiadas y autocalificables</span><span data-en style="display:none">Guided & self-graded activities</span></li>
+          <li><span data-es>Tutorías individuales y en grupo</span><span data-en style="display:none">1:1 and group tutoring</span></li>
+          <li><span data-es>Retos semanales para practicar</span><span data-en style="display:none">Weekly challenges to practice</span></li>
+        </ul>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip">#comunicación</span>
+          <span class="chip">#fluidez</span>
+          <span class="chip">#práctico</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <h3 id="about-title"><span data-es>Sobre LinguaLab</span><span data-en style="display:none">About LinguaLab</span></h3>
+      <p class="muted">
+        <span data-es>LinguaLab es una iniciativa de la Universidad Global Europea para apoyar a estudiantes internacionales en su proceso de aprendizaje de idiomas, combinando tecnología, tutores especializados y retos que fomentan la conversación real.</span>
+        <span data-en style="display:none">LinguaLab is an initiative of Universidad Global Europea to support international students in language learning, combining technology, specialized tutors and challenges that foster real conversation.</span>
+      </p>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section id="activities" class="section" aria-labelledby="activities-title">
+      <h3 id="activities-title"><span data-es>Actividades</span><span data-en style="display:none">Activities</span></h3>
+      <p class="muted">
+        <span data-es>Actividades diseñadas para practicar todas las habilidades: comprensión, expresión, vocabulario y pronunciación.</span>
+        <span data-en style="display:none">Activities designed to practice all skills: comprehension, production, vocabulary and pronunciation.</span>
+      </p>
+
+      <div class="grid cards" style="margin-top:12px">
+        <div class="service">
+          <strong>Micro-lecciones</strong>
+          <p class="muted">Series breves (10–15 min) para pulir gramática y vocabulario en contexto. <span class="chip">#rápido</span></p>
+        </div>
+        <div class="service">
+          <strong>Tutorías 1:1</strong>
+          <p class="muted">Sesiones con tutores para practicar conversación y resolver dudas. <span class="chip">#personalizado</span></p>
+        </div>
+        <div class="service">
+          <strong>Club de conversación</strong>
+          <p class="muted">Grupos semanales moderados para practicar con compañeros internacionales. <span class="chip">#comunidad</span></p>
+        </div>
+        <div class="service">
+          <strong>Retos semanales</strong>
+          <p class="muted">Actividades gamificadas con metas y recompensas para mantener la motivación. <span class="chip">#reto</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section id="method" class="section" aria-labelledby="method-title">
+      <h3 id="method-title"><span data-es>Cómo funciona / Metodología</span><span data-en style="display:none">How it works / Methodology</span></h3>
+      <p class="muted">
+        <span data-es>Proceso simple, enfocado en progreso constante y uso real del idioma.</span>
+        <span data-en style="display:none">Simple process focused on steady progress and real language use.</span>
+      </p>
+
+      <div class="steps" style="margin-top:12px">
+        <div class="step">
+          <div class="num">1</div>
+          <strong><span data-es>Diagnóstico</span><span data-en style="display:none">Assessment</span></strong>
+          <p class="muted" style="font-size:0.95rem">
+            <span data-es>Prueba inicial para personalizar tu plan.</span><span data-en style="display:none">Initial test to personalize your plan.</span>
+          </p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <strong><span data-es>Plan personalizado</span><span data-en style="display:none">Personalized plan</span></strong>
+          <p class="muted" style="font-size:0.95rem">
+            <span data-es>Actividades y tutorías planificadas según tus necesidades.</span><span data-en style="display:none">Activities and tutoring scheduled to your needs.</span>
+          </p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <strong><span data-es>Implementación</span><span data-en style="display:none">Implementation</span></strong>
+          <p class="muted" style="font-size:0.95rem">
+            <span data-es>Práctica guiada, micro-lecciones y sesiones en vivo.</span><span data-en style="display:none">Guided practice, micro-lessons and live sessions.</span>
+          </p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <strong><span data-es>Seguimiento</span><span data-en style="display:none">Follow-up</span></strong>
+          <p class="muted" style="font-size:0.95rem">
+            <span data-es>Evaluaciones cortas y ajuste del plan cada mes.</span><span data-en style="display:none">Short evaluations and plan adjustment each month.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS / PLACEHOLDERS -->
+    <section id="clients" class="section" aria-labelledby="clients-title">
+      <h3 id="clients-title"><span data-es>Colaboradores / Ejemplos</span><span data-en style="display:none">Partners / Examples</span></h3>
+      <p class="muted"><span data-es>Instituciones y programas (placeholders).</span><span data-en style="display:none">Institutions and programs (placeholders).</span></p>
+      <div class="logos" style="margin-top:10px">
+        <div class="logo-box">Universidad (placeholder)</div>
+        <div class="logo-box">Programa de Intercambio</div>
+        <div class="logo-box">Centro de Idiomas</div>
+        <div class="logo-box">Aula Virtual</div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <h3 id="faq-title"><span data-es>Preguntas frecuentes</span><span data-en style="display:none">Frequently Asked Questions</span></h3>
+
+      <details>
+        <summary><span data-es>¿Quién puede inscribirse?</span><span data-en style="display:none">Who can enroll?</span></summary>
+        <p class="muted"><span data-es>Estudiantes internacionales de intercambio, posgrado y estudios regulares que busquen apoyo en idiomas.</span><span data-en style="display:none">International exchange, graduate and regular students seeking language support.</span></p>
+      </details>
+
+      <details>
+        <summary><span data-es>¿Las tutorías son en línea o presenciales?</span><span data-en style="display:none">Are the tutoring sessions online or on-site?</span></summary>
+        <p class="muted"><span data-es>Ofrecemos ambas modalidades; depende del programa y la disponibilidad del tutor.</span><span data-en style="display:none">We offer both modalities; depends on program and tutor availability.</span></p>
+      </details>
+
+      <details>
+        <summary><span data-es>¿Necesito pagar para participar en los retos?</span><span data-en style="display:none">Do I need to pay to join the challenges?</span></summary>
+        <p class="muted"><span data-es>Muchos retos son gratuitos; algunas tutorías especializadas podrían tener costo según el tipo de servicio.</span><span data-en style="display:none">Many challenges are free; some specialized tutoring may have fees depending on service type.</span></p>
+      </details>
+
+      <details>
+        <summary><span data-es>¿Puedo cambiar de nivel si progreso rápido?</span><span data-en style="display:none">Can I change level if I progress quickly?</span></summary>
+        <p class="muted"><span data-es>Sí: realizamos evaluaciones periódicas para ajustar el plan educativo.</span><span data-en style="display:none">Yes: we do periodic assessments to adjust your learning plan.</span></p>
+      </details>
+    </section>
+
+    <!-- CONTACT with embedded form -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <h3 id="contact-title"><span data-es>Contacto y registro</span><span data-en style="display:none">Contact & Registration</span></h3>
+      <p class="muted"><span data-es>Regístrate mediante el formulario oficial para recibir información y acceso a LinguaLab.</span><span data-en style="display:none">Register using the official form to receive information and access to LinguaLab.</span></p>
+
+      <div class="contact-grid" style="margin-top:12px">
+        <div class="contact-card">
+          <h4><span data-es>¿Listo para comenzar?</span><span data-en style="display:none">Ready to start?</span></h4>
+          <p class="muted">
+            <span data-es>Completa el formulario y nuestro equipo te contactará con los próximos pasos y la prueba de diagnóstico.</span>
+            <span data-en style="display:none">Fill the form and our team will contact you with next steps and the placement test.</span>
+          </p>
+
+          <ul style="padding-left:1.1rem;margin:0;color:var(--muted)">
+            <li><strong><span data-es>Tiempo estimado:</span><span data-en style="display:none">Estimated time:</span></strong> <span class="muted">5–10 minutos</span></li>
+            <li><strong><span data-es>¿Necesitas ayuda?</span><span data-en style="display:none">Need help?</span></strong> <span class="muted">Escríbenos al correo institucional (placeholder)</span></li>
+          </ul>
+
+          <div style="margin-top:12px">
+            <button class="btn btn-primary" onclick="scrollToId('form-embed')">
+              <span data-es>Ir al formulario</span><span data-en style="display:none">Go to the form</span>
+            </button>
+            <button class="btn" style="border:1px solid rgba(11,16,32,0.06);margin-left:8px" onclick="downloadInfo()">
+              <span data-es>Descargar guía (ejemplo)</span><span data-en style="display:none">Download guide (sample)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-embed contact-card" id="form-embed" aria-label="Formulario de registro">
+          <!-- Iframe proporcionado por el usuario: -->
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfrcBfM7gAJc_MMdu8f-DdOHh3fSaci3rpjNKYn-GvCNtTjaA/viewform?embedded=true" width="640" height="959" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>LinguaLab</strong> · Universidad Global Europea
+        <div class="muted" style="font-size:0.9rem">© <span id="year"></span> Todos los derechos reservados</div>
+      </div>
+      <div class="muted" style="font-size:0.9rem">
+        <span data-es>¿Preguntas?</span><span data-en style="display:none">Questions?</span> contacto@universidad-ejemplo.edu (placeholder)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // small utilities: language toggle, smooth scroll, mobile toggle
+    const langState = { lang: 'es' };
+    const setLang = (l) => {
+      langState.lang = l;
+      document.querySelectorAll('[data-es]').forEach(el => el.style.display = l === 'es' ? '' : 'none');
+      document.querySelectorAll('[data-en]').forEach(el => el.style.display = l === 'en' ? '' : 'none');
+      // accessibility: update lang attr
+      document.documentElement.lang = l === 'es' ? 'es' : 'en';
+      // update active style on buttons
+      document.getElementById('btn-es').style.opacity = l === 'es' ? '1' : '0.6';
+      document.getElementById('btn-en').style.opacity = l === 'en' ? '1' : '0.6';
+    };
+
+    document.getElementById('btn-es').addEventListener('click', () => setLang('es'));
+    document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
+    setLang('es'); // default
+
+    // Smooth scroll
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(!el) return window.scrollTo({top:0,behavior:'smooth'});
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // Mobile menu
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', () => {
+      if(navLinks.style.display === 'flex') navLinks.style.display = 'none';
+      else navLinks.style.display = 'flex';
+    });
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Example helper (no real download)
+    function downloadInfo(){
+      alert((langState.lang === 'es' ? 'Guía de LinguaLab: (archivo de ejemplo no disponible en esta demo)' : 'LinguaLab guide: (sample file not available in this demo)'));
+    }
+
+    // Close mobile nav when clicking links (for small screens)
+    document.querySelectorAll('#navLinks a').forEach(a=>{
+      a.addEventListener('click', ()=>{ if(window.innerWidth<980) navLinks.style.display='none'; });
+    });
+  </script>
+</body>
+</html>
